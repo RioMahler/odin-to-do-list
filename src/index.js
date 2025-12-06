@@ -1,0 +1,66 @@
+const newProjectBtn = document.getElementById("newProjectBtn");
+const body = document.querySelector("body");
+
+newProjectBtn.addEventListener("click", addNewProject);
+class ToDo {
+  constructor(title, description, dueDate, priority) {
+    this.id = crypto.randomUUID();
+    this.title = title;
+    this.description = description;
+    this.dueDate = dueDate;
+    this.priority = priority;
+  }
+}
+
+const toDoList = {};
+
+function addToDo(title, description, dueDate, priority) {
+  const toDo = new ToDo(title, description, dueDate, priority);
+  toDoList[title] = toDo;
+  console.log(toDoList);
+}
+
+function addNewProject() {
+  newProjectBtn.remove();
+  const unnamedProject = document.createElement("input");
+  body.appendChild(unnamedProject);
+  unnamedProject.focus();
+  unnamedProject.addEventListener("keyup", function (event) {
+    nameProject(event);
+  });
+  body.appendChild(newProjectBtn);
+}
+
+function nameProject(event) {
+  if (event.key === "Enter") {
+    let value = event.target.value;
+    event.target.remove();
+    newProjectBtn.remove();
+    let namedProject = document.createElement("h2");
+    namedProject.addEventListener("dblclick", function (event) {
+      renameProject(event);
+    });
+    body.append(namedProject);
+    namedProject.textContent = value;
+    body.append(newProjectBtn);
+  }
+}
+
+function renameProject(event) {
+  event.target.contentEditable = true;
+  event.target.focus();
+  event.target.addEventListener("blur", function (event) {
+    makeNotEditable(event);
+  });
+}
+
+function makeNotEditable(event) {
+  event.target.contentEditable = false;
+  event.target.removeEventListener("blur", function (event) {
+    makeNotEditable(event);
+  });
+}
+
+addToDo("Hey", "HeyHey", "Hey", "Hey");
+addToDo("Ney", "HeyHey", "Hey", "Hey");
+addToDo("Bay", "HeyHey", "Hey", "Hey");
