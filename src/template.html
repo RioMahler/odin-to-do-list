@@ -5,9 +5,45 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>To-Do-List</title>
     <script defer src="index.js"></script>
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <h2 class="project">Unnamed Project</h2>
-    <button id="newProjectBtn">Add new</button>
+    <button id="newProjectBtn">Add new Project</button>
+    <button id="newToDoBtn">Add new ToDo</button>
+    <dialog>
+      <form>
+        <div class="flex">
+          <label for="title">Title</label>
+          <input type="text" name="title" id="title" required />
+          <span class="titleError error">You need to enter a title.</span>
+          <label for="description">Author</label>
+          <textarea name="description" id="description"></textarea>
+          <span class="descriptionError error"
+            >You need to enter a Description.</span
+          >
+
+          <label for="dueDate">Due date</label>
+          <input
+            type="text"
+            name="dueDate"
+            id="dueDate"
+            required
+            pattern="\d+"
+          />
+          <span class="dueDateError error"
+            >You need to enter the due Date.</span
+          >
+
+          <div>
+            <input type="radio" name="read" id="read" value="read" checked />
+            <label for="read">Read</label>
+            <input type="radio" name="read" id="notRead" value="notRead" />
+            <label for="notRead">Not read</label>
+          </div>
+          <button id="submit" type="submit">Submit</button>
+        </div>
+      </form>
+    </dialog>
   </body>
 </html>

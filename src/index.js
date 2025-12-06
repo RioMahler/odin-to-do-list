@@ -1,7 +1,11 @@
 const newProjectBtn = document.getElementById("newProjectBtn");
 const body = document.querySelector("body");
+const form = document.querySelector("dialog");
+const newToDoBtn = document.getElementById("newToDoBtn");
 
+newToDoBtn.addEventListener("click", () => form.showModal());
 newProjectBtn.addEventListener("click", addNewProject);
+
 class ToDo {
   constructor(title, description, dueDate, priority) {
     this.id = crypto.randomUUID();
@@ -23,15 +27,17 @@ function addToDo(title, description, dueDate, priority) {
 function addNewProject() {
   newProjectBtn.remove();
   const unnamedProject = document.createElement("input");
-  body.appendChild(unnamedProject);
+  const container = document.createElement("div");
+  body.appendChild(container);
+  container.appendChild(unnamedProject);
   unnamedProject.focus();
   unnamedProject.addEventListener("keyup", function (event) {
-    nameProject(event);
+    nameProject(event, container);
   });
   body.appendChild(newProjectBtn);
 }
 
-function nameProject(event) {
+function nameProject(event, container) {
   if (event.key === "Enter") {
     let value = event.target.value;
     event.target.remove();
@@ -40,7 +46,7 @@ function nameProject(event) {
     namedProject.addEventListener("dblclick", function (event) {
       renameProject(event);
     });
-    body.append(namedProject);
+    container.append(namedProject);
     namedProject.textContent = value;
     body.append(newProjectBtn);
   }
