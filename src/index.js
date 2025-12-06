@@ -9,14 +9,21 @@ newProjectBtn.addEventListener("click", addNewProject);
 const title = document.getElementById("title");
 const description = document.getElementById("description");
 const dueDate = document.getElementById("dueDate");
+const priority = document.getElementById("priority");
 
 const submit = document.getElementById("submit");
 submit.addEventListener("click", createToDo);
 
 function createToDo() {
-  let toDo = new ToDo(title.value, description.value, dueDate.value, "high");
+  let toDo = new ToDo(
+    title.value,
+    description.value,
+    dueDate.value,
+    priority.value
+  );
   console.log(toDo);
   form.close();
+  addToDo(toDo.title, toDo.description, toDo.dueDate, toDo.priority);
 }
 
 class ToDo {
@@ -32,9 +39,32 @@ class ToDo {
 const toDoList = {};
 
 function addToDo(title, description, dueDate, priority) {
-  const toDo = new ToDo(title, description, dueDate, priority);
-  toDoList[title] = toDo;
-  console.log(toDoList);
+  const toDoTitle = document.createElement("h3");
+  toDoTitle.textContent = title;
+  const toDoDescription = document.createElement("p");
+  toDoDescription.textContent = description;
+  const toDoDueDate = document.createElement("p");
+  toDoDueDate.textContent = dueDate;
+  const toDoPriority = document.createElement("select");
+  const high = document.createElement("option");
+  const medium = document.createElement("option");
+  const low = document.createElement("option");
+  const label = document.createElement("label");
+  label.textContent = "Priority: ";
+  high.value = "high";
+  medium.value = "medium";
+  low.value = "low";
+  high.textContent = "High";
+  medium.textContent = "Medium";
+  low.textContent = "Low";
+  let priorityArr = [high, medium, low];
+  for (let i = 0; i < priorityArr.length; i++) {
+    if (priority == priorityArr[i].value) {
+      priorityArr[i].selected = true;
+    }
+  }
+  body.append(toDoTitle, toDoDescription, toDoDueDate, label, toDoPriority);
+  toDoPriority.append(high, medium, low);
 }
 
 function addNewProject() {
@@ -79,7 +109,3 @@ function makeNotEditable(event) {
     makeNotEditable(event);
   });
 }
-
-addToDo("Hey", "HeyHey", "Hey", "Hey");
-addToDo("Ney", "HeyHey", "Hey", "Hey");
-addToDo("Bay", "HeyHey", "Hey", "Hey");

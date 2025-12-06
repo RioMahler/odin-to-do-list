@@ -1,7 +1,8 @@
 dialog,
 label,
 button,
-input {
+input,
+select {
   font-size: 1.5rem;
 }
 button {
