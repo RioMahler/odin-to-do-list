@@ -14,7 +14,7 @@ const priority = document.getElementById("priority");
 const submit = document.getElementById("submit");
 submit.addEventListener("click", createToDo);
 
-function createToDo() {
+function createToDo(event) {
   let toDo = new ToDo(
     title.value,
     description.value,
@@ -24,6 +24,7 @@ function createToDo() {
   console.log(toDo);
   form.close();
   addToDo(toDo.title, toDo.description, toDo.dueDate, toDo.priority);
+  event.preventDefault();
 }
 
 class ToDo {
@@ -35,8 +36,6 @@ class ToDo {
     this.priority = priority;
   }
 }
-
-const toDoList = {};
 
 function addToDo(title, description, dueDate, priority) {
   const toDoTitle = document.createElement("h3");
