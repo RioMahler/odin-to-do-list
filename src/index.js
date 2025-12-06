@@ -6,6 +6,19 @@ const newToDoBtn = document.getElementById("newToDoBtn");
 newToDoBtn.addEventListener("click", () => form.showModal());
 newProjectBtn.addEventListener("click", addNewProject);
 
+const title = document.getElementById("title");
+const description = document.getElementById("description");
+const dueDate = document.getElementById("dueDate");
+
+const submit = document.getElementById("submit");
+submit.addEventListener("click", createToDo);
+
+function createToDo() {
+  let toDo = new ToDo(title.value, description.value, dueDate.value, "high");
+  console.log(toDo);
+  form.close();
+}
+
 class ToDo {
   constructor(title, description, dueDate, priority) {
     this.id = crypto.randomUUID();
