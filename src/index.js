@@ -8,3 +8,10 @@ class ToDo {
     this.priority = priority;
   }
 }
+
+class Project {
+  constructor(title, toDos) {
+    this.title = title;
+    this.toDos = toDos;
+  }
+}
