@@ -1,3 +1,5 @@
+import "./style.css";
+
 const newProjectBtn = document.getElementById("newProjectBtn");
 const body = document.querySelector("body");
 const form = document.querySelector("dialog");
