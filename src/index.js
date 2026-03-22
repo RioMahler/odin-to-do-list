@@ -1,4 +1,5 @@
 import "./style.css";
+import { displayProjects } from "./display";
 
 class ToDo {
   constructor(title, description, dueDate, priority, project) {
@@ -20,6 +21,13 @@ class Project {
 function formHandler() {
   const projects = [];
 
+  function initialize() {
+    handleFormButtons();
+    handleSubmitProjectButton();
+    handleSubmitToDosButton();
+    projects.push(new Project("Unnamed Project", []));
+  }
+
   function handleFormButtons() {
     const newToDoBtn = document.getElementById("newToDoBtn");
     const newToDoDialog = document.getElementById("newToDo");
@@ -36,13 +44,13 @@ function formHandler() {
 
   function handleSubmitProjectButton() {
     const submitBtn = document.getElementById("projectsSubmit");
-    const projectForm = submitBtn.closest("form"); // listen on the form
+    const projectForm = submitBtn.closest("form");
     projectForm.addEventListener("submit", makeProjects);
   }
 
   function handleSubmitToDosButton() {
     const submitBtn = document.getElementById("toDosSubmit");
-    const todoForm = submitBtn.closest("form"); // listen on the form
+    const todoForm = submitBtn.closest("form");
     todoForm.addEventListener("submit", makeToDos);
   }
 
@@ -56,7 +64,7 @@ function formHandler() {
     const description = document.getElementById("description");
     const dueDate = document.getElementById("dueDate");
     const priority = document.getElementById("priority");
-    const project = document.getElementById("project"); // fixed typo
+    const project = document.getElementById("project");
     return { title, description, dueDate, priority, project };
   }
 
@@ -93,20 +101,10 @@ function formHandler() {
     handleSubmitToDosButton,
     getInputsProjects,
     getInputsToDos,
+    initialize,
   };
 }
 
-function displayProjects(projects) {
-  projects.forEach((element) => {
-    let div = document.createElement("div");
-    let title = document.createElement("h2");
-    document.body.appendChild(div);
-    div.appendChild(title);
-    title.textContent = element.title;
-  });
-}
-
 const forms = formHandler();
-forms.handleFormButtons();
-forms.handleSubmitProjectButton();
-forms.handleSubmitToDosButton();
+
+forms.initialize();
