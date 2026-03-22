@@ -87,9 +87,15 @@ function formHandler() {
 
     if (projectExists) {
       projectExists.toDos.push(
-        new ToDo(title.value, description.value, dueDate.value, priority.value),
+        new ToDo(
+          title.value,
+          description.value,
+          dueDate.value,
+          priority.value,
+          project.value,
+        ),
       );
-      console.log(projectExists);
+      displayProjects(projects);
     }
 
     newToDoDialog.close();
